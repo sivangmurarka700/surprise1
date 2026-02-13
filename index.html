@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+<title>Open Me ❤️</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&family=Playfair+Display:wght@600&display=swap" rel="stylesheet">
+<style>
+:root{--pink:#ffd6e0;--rose:#ff8fab;--dark:#2b2b2b}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Poppins,sans-serif;background:linear-gradient(180deg,#fff,#ffe9f0);height:100vh;overflow:hidden;color:var(--dark)}
+.screen{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;transition:.6s ease}
+.hidden{opacity:0;pointer-events:none;transform:scale(.95)}
+.envelope{width:180px;height:120px;background:var(--rose);border-radius:12px;position:relative;cursor:pointer;box-shadow:0 20px 40px rgba(0,0,0,.15);animation:float 2.5s ease-in-out infinite}
+.envelope:before{content:"";position:absolute;width:0;height:0;border-left:90px solid transparent;border-right:90px solid transparent;border-top:60px solid #ffc2d1;top:0;left:0;border-radius:12px 12px 0 0}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+h1{font-family:"Playfair Display",serif;margin-bottom:12px}
+p{opacity:.8;margin-top:10px}
+.hearts span{position:absolute;font-size:18px;animation:rise 6s linear infinite}
+@keyframes rise{from{transform:translateY(60px);opacity:0}to{transform:translateY(-100vh);opacity:1}}
+.video-page{overflow-y:auto}
+.video-box{width:100%;max-width:420px;margin-top:18px;border-radius:22px;overflow:hidden;box-shadow:0 18px 50px rgba(0,0,0,.25);background:black;aspect-ratio:9/16}
+.video-box iframe{width:100%;height:100%;border:0}
+.note{margin-top:22px;line-height:1.6}
+button{margin-top:18px;padding:12px 22px;border:none;border-radius:999px;background:var(--rose);color:white;font-size:15px;cursor:pointer;box-shadow:0 10px 25px rgba(0,0,0,.15)}
+</style>
+</head>
+<body>
+
+<div class="screen" id="start">
+  <div class="hearts">
+    <span style="left:20%">❤️</span>
+    <span style="left:40%;animation-delay:1s">💖</span>
+    <span style="left:60%;animation-delay:2s">💕</span>
+    <span style="left:80%;animation-delay:3s">💘</span>
+  </div>
+  <h1>Someone left you a message</h1>
+  <div class="envelope" onclick="openLetter()"></div>
+  <p>Tap the envelope</p>
+</div>
+
+<div class="screen hidden video-page" id="video">
+  <h1>For You ❤️</h1>
+  <div class="video-box">
+    <iframe src="https://drive.google.com/file/d/1Dz-Q55UV19lxuIJM4Z5SXAOmHgfacv_k/preview" allow="autoplay"></iframe>
+  </div>
+  <div class="note">Kuch cheezein words mein nahi bol paate…<br>isliye yeh chhota sa surprise banaya ❤️</div>
+  <button onclick="location.reload()">Watch Again</button>
+</div>
+
+<script>
+function openLetter(){
+ document.getElementById('start').classList.add('hidden');
+ document.getElementById('video').classList.remove('hidden');
+}
+</script>
+
+</body>
+</html>
